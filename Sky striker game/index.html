@@ -11,28 +11,65 @@
 <div id="app">
   <div id="wrap">
     <canvas id="game" data-i18n-aria="canvasAria" aria-label="Sky Striker pitch. Tap or press Space to jump."></canvas>
+    <canvas id="warpCanvas" aria-hidden="true"></canvas>
 
     <div id="hud" hidden>
       <div class="hud-l">
-        <div class="sb"><span class="kit" id="sbMe"></span><b id="sbMeC">STR</b><span class="sb-pnum" id="sbMeP">#10</span><em id="sbG">0 – 0</em><b id="sbOpC">FLM</b><span class="kit" id="sbOp"></span></div>
-        <div class="cells" id="cells"></div>
-        <div class="hud-siu-wrap" id="hudSiuBar">
-          <span class="hud-siu-tag">⚡ SIUUU</span>
-          <div class="hud-siu-track"><i id="hudSiuFill"></i></div>
-          <b class="hud-siu-num" id="hudSiuNum">0/7</b>
+        <div class="hud-match-card" id="hudMatchCard">
+          <div class="hud-match-row">
+            <div class="sb"><span class="kit" id="sbMe"></span><b id="sbMeC">STR</b><span class="sb-pnum" id="sbMeP">#10</span><em id="sbG">0 – 0</em><b id="sbOpC">FLM</b><span class="kit" id="sbOp"></span></div>
+            <div class="cells" id="cells"></div>
+          </div>
+          <div class="hud-row-2">
+            <div class="hud-siu-wrap" id="hudSiuBar">
+              <span class="hud-siu-tag">⚡ SIUUU</span>
+              <div class="hud-siu-track"><i id="hudSiuFill"></i></div>
+              <b class="hud-siu-num" id="hudSiuNum">0/7</b>
+            </div>
+            <div class="hud-wallet" id="hudWallet">
+              <span class="hud-coins" id="hudCoins">🪙 0</span>
+              <span class="hud-diamonds" id="hudDiamonds">💎 0</span>
+            </div>
+          </div>
         </div>
-        <span class="tour" id="tourName">Coast League</span>
-        <span class="mline" id="matchLine">Match 1/7 · Round 1</span>
-        <div class="stagemeta"><span id="shields"></span><span class="hud-coins" id="hudCoins"></span><span class="hud-diamonds" id="hudDiamonds"></span></div>
+        <div class="hud-match-meta" id="hudMatchMeta" hidden>
+          <span class="tour" id="tourName">Coast League</span>
+          <span class="mline" id="matchLine">Match 1/7 · Round 1</span>
+        </div>
+        <div class="stagemeta"><span id="shields"></span><span class="hud-vipbox" id="hudVipBox" hidden></span></div>
         <div class="buffs" id="buffs"></div>
       </div>
-      <div class="hud-c"><div class="score" id="score">0</div></div>
-      <div class="hud-r">
-        <button class="icon-btn" id="btnPause" data-i18n-aria="pauseAria" aria-label="Pause"><svg viewBox="0 0 16 16"><rect x="3" y="2" width="3.5" height="12" rx="1"/><rect x="9.5" y="2" width="3.5" height="12" rx="1"/></svg></button>
-        <button class="icon-btn" id="btnMute" aria-label="Mute sound"><svg viewBox="0 0 16 16" id="muteIcon"></svg></button>
+      <div class="hud-c">
+        <div class="score" id="score">0</div>
+        <div class="hud-bh" id="hudBlackhole" hidden>
+          <div class="bh-prog-wrap" aria-label="Dimension Progress">
+            <span class="bh-prog-ic" aria-hidden="true">🌀</span>
+            <div class="bh-prog-track"><i id="hudBhProgFill"></i></div>
+          </div>
+          <div class="bh-packs" id="hudBhPackSlots" aria-label="Mythic Shards">
+            <span class="bh-pack-ic" id="bhPack0"><svg viewBox="0 0 28 28" aria-hidden="true"><path d="M4.2,7.2 L9.5,7.2 C9.5,4.2 10.6,2.2 13.0,2.2 C15.4,2.2 16.5,4.2 16.5,7.2 L20.8,7.2 L20.8,12.5 C23.8,12.5 25.8,13.6 25.8,16.0 C25.8,18.4 23.8,19.5 20.8,19.5 L20.8,24.8 L16.2,24.8 C16.2,22.2 15.2,20.5 13.0,20.5 C10.8,20.5 9.8,22.2 9.8,24.8 L4.2,24.8 L4.2,19.3 C6.8,19.3 8.5,18.2 8.5,16.0 C8.5,13.8 6.8,12.7 4.2,12.7 Z" fill="currentColor" stroke="#fff8cc" stroke-width="1.6" stroke-linejoin="round"/></svg></span>
+            <span class="bh-pack-ic" id="bhPack1"><svg viewBox="0 0 28 28" aria-hidden="true"><path d="M4.2,7.2 L9.5,7.2 C9.5,4.2 10.6,2.2 13.0,2.2 C15.4,2.2 16.5,4.2 16.5,7.2 L20.8,7.2 L20.8,12.5 C23.8,12.5 25.8,13.6 25.8,16.0 C25.8,18.4 23.8,19.5 20.8,19.5 L20.8,24.8 L16.2,24.8 C16.2,22.2 15.2,20.5 13.0,20.5 C10.8,20.5 9.8,22.2 9.8,24.8 L4.2,24.8 L4.2,19.3 C6.8,19.3 8.5,18.2 8.5,16.0 C8.5,13.8 6.8,12.7 4.2,12.7 Z" fill="currentColor" stroke="#fff8cc" stroke-width="1.6" stroke-linejoin="round"/></svg></span>
+            <span class="bh-pack-ic" id="bhPack2"><svg viewBox="0 0 28 28" aria-hidden="true"><path d="M4.2,7.2 L9.5,7.2 C9.5,4.2 10.6,2.2 13.0,2.2 C15.4,2.2 16.5,4.2 16.5,7.2 L20.8,7.2 L20.8,12.5 C23.8,12.5 25.8,13.6 25.8,16.0 C25.8,18.4 23.8,19.5 20.8,19.5 L20.8,24.8 L16.2,24.8 C16.2,22.2 15.2,20.5 13.0,20.5 C10.8,20.5 9.8,22.2 9.8,24.8 L4.2,24.8 L4.2,19.3 C6.8,19.3 8.5,18.2 8.5,16.0 C8.5,13.8 6.8,12.7 4.2,12.7 Z" fill="currentColor" stroke="#fff8cc" stroke-width="1.6" stroke-linejoin="round"/></svg></span>
+            <b class="bh-packs-num" id="hudBhPacks">0/3</b>
+          </div>
+          <div class="bh-hits" id="hudBhHits" aria-label="Space Armor">
+            <i class="on" id="bhHit0"></i>
+            <i class="on" id="bhHit1"></i>
+            <i class="on" id="bhHit2"></i>
+          </div>
+        </div>
       </div>
-      <div class="toast" id="toast" hidden><span class="ic"><svg viewBox="0 0 24 24" id="toastIc"></svg></span><span><b id="toastName"></b><small id="toastDesc"></small></span></div>
-      <div class="atoast" id="atoast" hidden><span class="ic"><svg viewBox="0 0 24 24"><path d="M6 3h12v2h3v2a4 4 0 0 1-4 4h-.4A5 5 0 0 1 13 14v3h3v4H8v-4h3v-3a5 5 0 0 1-3.6-3H7a4 4 0 0 1-4-4V5h3zm0 4H5a2 2 0 0 0 1.2 1.8zm12 0v1.8A2 2 0 0 0 19 7z"/></svg></span><span><b id="atoastHead">New Honour</b><small id="atoastName"></small></span></div>
+      <div class="hud-r">
+        <div class="hud-btns">
+          <button class="icon-btn" id="btnPause" data-i18n-aria="pauseAria" aria-label="Pause"><svg viewBox="0 0 16 16"><rect x="3" y="2" width="3.5" height="12" rx="1"/><rect x="9.5" y="2" width="3.5" height="12" rx="1"/></svg></button>
+          <button class="icon-btn" id="btnMute" aria-label="Mute sound"><svg viewBox="0 0 16 16" id="muteIcon"></svg></button>
+        </div>
+      </div>
+      <div class="slim-toast" id="slimToast" hidden>
+        <span class="st-ic" id="slimToastIc">★</span>
+        <b class="st-title" id="slimToastTitle"></b>
+        <span class="st-desc" id="slimToastDesc"></span>
+      </div>
       <div class="action-pad" id="actionPad">
         <button class="act-btn shoot-btn" id="btnShoot" data-i18n-aria="shootAria" aria-label="Shoot ball at goal (Key A)">
           <span class="act-inner">
@@ -60,6 +97,7 @@
           <span class="dia-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><polygon points="7,3 17,3 22,9 12,21 2,9" fill="#00d4e6" stroke="#d8ffff" stroke-width="1.4" stroke-linejoin="round"/><polygon points="7,3 17,3 15,9 9,9" fill="#b8ffff"/><polygon points="2,9 9,9 12,21" fill="#00a6c2"/><polygon points="9,9 15,9 12,21" fill="#48f5e2"/><polygon points="15,9 22,9 12,21" fill="#0088ad"/></svg></span>
           <b id="menuDiamonds">0</b>
         </button>
+        <button type="button" class="menu-vip-pill" id="btnMenuVipBox" hidden>🎁 <b id="menuVipBoxNum">0</b></button>
       </div>
       <div class="logo"><h1 class="title">SKY<b>STRIKER</b></h1></div>
       <button class="play" id="btnStart" data-i18n="playBtn">PLAY</button>
@@ -67,63 +105,117 @@
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3l4 2.5L16 3l5 3.5-2.2 4.2-2.8-1.2V21H8V9.5L5.2 10.7 3 6.5 8 3z"/></svg>
         <span data-i18n="myClubBtn">MY CLUB</span>
       </button>
+      <div class="menu-boosts" id="menuBoosts">
+        <button type="button" class="boost-chip" data-boost="shield" id="mBoostShield"><span class="bc-ic">🛡️</span><span class="bc-lbl" data-i18n="boostShieldShort">Shield</span><b class="bc-cost">150</b></button>
+        <button type="button" class="boost-chip" data-boost="headstart" id="mBoostHeadstart"><span class="bc-ic">🚀</span><span class="bc-lbl" data-i18n="boostHeadstartShort">Turbo</span><b class="bc-cost">250</b></button>
+        <button type="button" class="boost-chip" data-boost="magnet" id="mBoostMagnet"><span class="bc-ic">🧲</span><span class="bc-lbl" data-i18n="boostMagnetShort">Magnet 30s</span><b class="bc-cost">200</b></button>
+      </div>
       <div class="corner">
         <button class="icon-btn" id="btnLang" data-i18n-aria="langAria" aria-label="Change language"><span id="langTxt">EN</span></button>
         <button class="icon-btn" id="btnMenuMute" aria-label="Mute sound"><svg viewBox="0 0 16 16" id="muteIcon2"></svg></button>
+        <button class="icon-btn trophy-icon" id="btnMenuTrophy" data-i18n-aria="trophyAria" aria-label="Open Trophy Room"><svg viewBox="0 0 24 24"><path d="M6 3h12v2h3v2a4 4 0 0 1-4 4h-.4A5 5 0 0 1 13 14v3h3v4H8v-4h3v-3a5 5 0 0 1-3.6-3H7a4 4 0 0 1-4-4V5h3zm0 4H5a2 2 0 0 0 1.2 1.8zm12 0v1.8A2 2 0 0 0 19 7z"/></svg><span class="noti-dot" id="menuTrophyDot" hidden></span></button>
         <button class="icon-btn shop-icon" id="btnShop" data-i18n-aria="shopAria" aria-label="Open Shop & Upgrades"><svg viewBox="0 0 24 24"><path d="M7 18a2 2 0 1 0 0 4 2 2 0 0 0 0-4zm10 0a2 2 0 1 0 0 4 2 2 0 0 0 0-4zM6.2 6l.8 4h10.5l1.5-4H6.2zM2 3h2.4l2.7 12h11.3l2.6-9H6.8L6 3H2v2z"/></svg></button>
       </div>
       <div class="best" id="menuStats"></div>
     </section>
 
-    <section class="screen" id="scrOver" hidden>
-      <div class="redcard" aria-hidden="true"></div>
-      <h2 class="big" data-i18n="fullTime">FULL TIME</h2>
-      <div class="rank" id="ovRank">Academy</div>
-      <div class="over-wallet" id="ovWallet">
-        <span class="ow-pill ow-coin"><span class="coin-ic" aria-hidden="true">★</span><b id="ovWalletCoins">0</b></span>
-        <span class="ow-pill ow-dia"><span class="dia-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><polygon points="7,3 17,3 22,9 12,21 2,9" fill="#00d4e6" stroke="#d8ffff" stroke-width="1.4" stroke-linejoin="round"/><polygon points="7,3 17,3 15,9 9,9" fill="#b8ffff"/><polygon points="2,9 9,9 12,21" fill="#00a6c2"/><polygon points="9,9 15,9 12,21" fill="#48f5e2"/><polygon points="15,9 22,9 12,21" fill="#0088ad"/></svg></span><b id="ovWalletDiamonds">0</b></span>
-        <small class="ow-rate">1 💎 = 100 🪙</small>
-      </div>
-      <div class="over-badges">
-        <span class="newbest" id="ovNew" hidden data-i18n="newBest">New Record</span>
-        <span class="coin-earned" id="ovCoinsEarned">+0</span>
-        <span class="dia-earned" id="ovDiamondsEarned">+0 💎</span>
-      </div>
-      <div class="stats">
-        <div class="stat hl"><small data-i18n="stScore">Score</small><b id="ovScore">0</b></div>
-        <div class="stat"><small data-i18n="stBest">Best</small><b id="ovBest">0</b></div>
-        <div class="stat"><small data-i18n="stMatches">Wins</small><b id="ovMatches">0</b></div>
-        <div class="stat"><small data-i18n="stNormal">Open Play</small><b id="ovNormal">0</b></div>
-        <div class="stat"><small data-i18n="stPen">Penalties</small><b id="ovPen">0</b></div>
-        <div class="stat"><small data-i18n="stFk">Free Kicks</small><b id="ovFk">0</b></div>
-      </div>
-      <div class="sum"><h3 data-i18n="cupsHeading">Trophies</h3><div class="chips" id="ovCups"></div></div>
-      <div class="sum">
-        <h3 data-i18n="achHeading">Honours</h3>
-        <div class="chips" id="ovAch"></div>
-        <div class="career" id="ovCareer"></div>
-        <div class="bar"><i id="ovCareerBar"></i></div>
-      </div>
-      <div class="revive-box" id="ovReviveBox">
-        <div class="revive-meta"><span id="ovReviveCount">REVIVES 0/10</span></div>
-        <div class="revive-btns" id="ovReviveBtns">
-          <button type="button" class="cta ad-btn revive-dia" id="btnReviveDia">
-            <span class="dia-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><polygon points="7,3 17,3 22,9 12,21 2,9" fill="#00d4e6" stroke="#d8ffff" stroke-width="1.4" stroke-linejoin="round"/><polygon points="7,3 17,3 15,9 9,9" fill="#b8ffff"/><polygon points="2,9 9,9 12,21" fill="#00a6c2"/><polygon points="9,9 15,9 12,21" fill="#48f5e2"/><polygon points="15,9 22,9 12,21" fill="#0088ad"/></svg></span>
-            <span id="reviveDiaTxt">REVIVE · 1</span>
-          </button>
-          <button type="button" class="cta ad-btn revive" id="btnRevive"><span class="ad-tag">AD</span><span id="reviveAdTxt" data-i18n="btnReviveAd">REVIVE · AD</span></button>
+    <!-- STEP 1: Subway Surfers Fast "SAVE ME?" / CONTINUE? Overlay (zero scroll) -->
+    <section class="screen revive-screen" id="scrRevive" hidden>
+      <div class="over-top-bar">
+        <div class="over-wallet">
+          <span class="ow-pill ow-coin"><span class="coin-ic" aria-hidden="true">★</span><b id="rvWalletCoins">0</b></span>
+          <span class="ow-pill ow-dia"><span class="dia-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><polygon points="7,3 17,3 22,9 12,21 2,9" fill="#00d4e6" stroke="#d8ffff" stroke-width="1.4" stroke-linejoin="round"/><polygon points="7,3 17,3 15,9 9,9" fill="#b8ffff"/><polygon points="2,9 9,9 12,21" fill="#00a6c2"/><polygon points="9,9 15,9 12,21" fill="#48f5e2"/><polygon points="15,9 22,9 12,21" fill="#0088ad"/></svg></span><b id="rvWalletDiamonds">0</b></span>
         </div>
-        <div class="max-revives" id="ovMaxRevives" hidden data-i18n="maxRevivesReached">Max revives reached</div>
       </div>
-      <div class="ad-acts" id="ovAdActs">
-        <button type="button" class="cta ad-btn double" id="btnDoubleCoins"><span class="ad-tag">AD</span><span id="doubleCoinsTxt">2x COINS</span></button>
-        <button type="button" class="cta ad-btn double-dia" id="btnDoubleDiamonds"><span class="ad-tag">AD</span><span id="doubleDiamondsTxt">2x DIAMONDS</span></button>
+      <div class="rv-card">
+        <div class="rv-head">
+          <h2 class="rv-title" data-i18n="reviveTitleOverlay">CONTINUE?</h2>
+          <span class="rv-count" id="ovReviveCount">0/10</span>
+        </div>
+        <div class="rv-ring-wrap" aria-live="polite">
+          <svg class="rv-ring-svg" viewBox="0 0 92 92">
+            <circle class="rv-ring-bg" cx="46" cy="46" r="38"/>
+            <circle class="rv-ring-fg" id="rvRingProg" cx="46" cy="46" r="38"/>
+          </svg>
+          <span class="rv-ring-num" id="rvTimerNum">4</span>
+        </div>
+        <div class="rv-btns">
+          <button type="button" class="cta ad-btn revive-dia rv-btn" id="btnReviveDia">
+            <span class="dia-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><polygon points="7,3 17,3 22,9 12,21 2,9" fill="#00d4e6" stroke="#d8ffff" stroke-width="1.4" stroke-linejoin="round"/><polygon points="7,3 17,3 15,9 9,9" fill="#b8ffff"/><polygon points="2,9 9,9 12,21" fill="#00a6c2"/><polygon points="9,9 15,9 12,21" fill="#48f5e2"/><polygon points="15,9 22,9 12,21" fill="#0088ad"/></svg></span>
+            <span id="reviveDiaTxt">1</span>
+          </button>
+          <button type="button" class="cta ad-btn revive rv-btn" id="btnRevive">
+            <span class="ad-tag">AD</span>
+            <span id="reviveAdTxt" data-i18n="reviveAdBtn">AD REVIVE</span>
+          </button>
+        </div>
       </div>
-      <div class="over-acts">
-        <button class="cta" id="btnRetry" data-i18n="btnRetry">PLAY AGAIN</button>
-        <button class="cta secondary" id="btnOverShop" data-i18n="shopBtn">SHOP</button>
+      <button type="button" class="rv-skip" id="btnReviveSkip" data-i18n="reviveSkipBtn">SKIP</button>
+    </section>
+
+    <!-- STEP 2: Sleek Single-Card Run Summary (strictly overflow:hidden, zero scroll) -->
+    <section class="screen over-screen" id="scrOver" hidden>
+      <div class="over-card">
+        <div class="over-head-row">
+          <div class="over-head-l">
+            <h2 class="over-ft-title" data-i18n="fullTime">FULL TIME</h2>
+            <span class="newbest" id="ovNew" hidden data-i18n="overNewBestBadge">NEW BEST!</span>
+          </div>
+          <div class="over-wallet" id="ovWallet">
+            <span class="ow-pill ow-coin"><span class="coin-ic" aria-hidden="true">★</span><b id="ovWalletCoins">0</b></span>
+            <span class="ow-pill ow-dia"><span class="dia-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><polygon points="7,3 17,3 22,9 12,21 2,9" fill="#00d4e6" stroke="#d8ffff" stroke-width="1.4" stroke-linejoin="round"/><polygon points="7,3 17,3 15,9 9,9" fill="#b8ffff"/><polygon points="2,9 9,9 12,21" fill="#00a6c2"/><polygon points="9,9 15,9 12,21" fill="#48f5e2"/><polygon points="15,9 22,9 12,21" fill="#0088ad"/></svg></span><b id="ovWalletDiamonds">0</b></span>
+          </div>
+        </div>
+
+        <div class="over-score-sec">
+          <span class="over-score-lbl" data-i18n="overScoreLbl">SCORE</span>
+          <div class="over-big-score" id="ovScore">0</div>
+          <div class="stats stats-3">
+            <div class="stat hl"><small data-i18n="stBest">BEST</small><b id="ovBest">0</b></div>
+            <div class="stat"><small data-i18n="stGoals">GOALS</small><b id="ovGoals">0</b></div>
+            <div class="stat"><small data-i18n="stMatches">WINS</small><b id="ovMatches">0</b></div>
+          </div>
+        </div>
+
+        <div class="over-rewards-box" id="ovRewardsBox">
+          <span class="over-rw-title" data-i18n="overRewardsTitle">RUN REWARDS</span>
+          <div class="ov-rewards-row" id="ovRewardsGrid">
+            <span class="ov-rw-pill rw-coin" id="ovCoinsEarned">+0 🪙</span>
+            <span class="ov-rw-pill rw-dia" id="ovDiamondsEarned" hidden>+0 💎</span>
+          </div>
+          <button type="button" class="cta over-vip-btn" id="btnOverVipBoxes" hidden>
+            <span class="ov-vip-ic" aria-hidden="true">🎁</span>
+            <span id="ovVipBoxesTxt">OPEN 1 VIP BOX</span>
+          </button>
+          <button type="button" class="ov-honour-chip" id="btnNewHonourChip" hidden>
+            <span id="ovNewHonourTxt" data-i18n="overNewHonourChip">🏆 NEW HONOUR UNLOCKED!</span>
+          </button>
+        </div>
+
+        <button type="button" class="ov-double-cta" id="btnAd2x" hidden>
+          <span class="ov-dbl-play" id="ad2xPlayIc" aria-hidden="true">▶</span>
+          <span class="ov-dbl-lbl" id="ad2xTxt">DOUBLE LOOT (+0 🪙)</span>
+        </button>
+
+        <div class="over-dock">
+          <button type="button" class="over-play-btn" id="btnRetry" data-i18n="btnRetry">PLAY AGAIN</button>
+          <div class="over-nav-row">
+            <button type="button" class="over-nav-btn nav-shop" id="btnOverShop">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 18a2 2 0 1 0 0 4 2 2 0 0 0 0-4zm10 0a2 2 0 1 0 0 4 2 2 0 0 0 0-4zM6.2 6l.8 4h10.5l1.5-4H6.2zM2 3h2.4l2.7 12h11.3l2.6-9H6.8L6 3H2v2z"/></svg>
+              <span data-i18n="overShopShort">SHOP</span>
+            </button>
+            <button type="button" class="over-nav-btn nav-hof" id="btnOverTrophy">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v2h3v2a4 4 0 0 1-4 4h-.4A5 5 0 0 1 13 14v3h3v4H8v-4h3v-3a5 5 0 0 1-3.6-3H7a4 4 0 0 1-4-4V5h3zm0 4H5a2 2 0 0 0 1.2 1.8zm12 0v1.8A2 2 0 0 0 19 7z"/></svg>
+              <span data-i18n="overTrophyBtn">HALL OF FAME</span>
+              <span class="noti-dot" id="overTrophyDot" hidden></span>
+            </button>
+            <button type="button" class="over-nav-btn nav-menu" id="btnMenu">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l9 8h-3v9h-5v-6h-2v6H6v-9H3l9-8z"/></svg>
+              <span data-i18n="overMenuShort">MENU</span>
+            </button>
+          </div>
+        </div>
       </div>
-      <button class="ghost" id="btnMenu" data-i18n="btnMenu">Main Menu</button>
     </section>
 
     <section class="screen" id="scrPause" hidden>
@@ -161,13 +253,13 @@
               <button type="button" class="tab tab-trophies" data-tab="trophies" aria-selected="false" data-i18n="tabTrophies">TROPHIES</button>
               <button type="button" class="tab tab-upgrades" data-tab="upgrades" aria-selected="false" data-i18n="tabUpgrades">UPGRADES</button>
               <button type="button" class="tab tab-rewards" data-tab="rewards" aria-selected="false" data-i18n="tabRewards">REWARDS</button>
+              <button type="button" class="tab tab-vip" data-tab="vip" aria-selected="false" data-i18n="tabVip">👑 SUPER VIP</button>
             </div>
             <div class="modal-body" id="modalBody"></div>
             <div class="modal-foot">
               <div class="quick-exch" id="quickExch">
                 <span class="qe-lbl" data-i18n="quickExchLbl">Quick Swap</span>
                 <button type="button" class="qe-btn qe-d2c" id="btnQuickD2C" title="1 Diamond → 100 Coins">💎 1 → 🪙 100</button>
-                <button type="button" class="qe-btn qe-c2d" id="btnQuickC2D" title="100 Coins → 1 Diamond">🪙 100 → 💎 1</button>
               </div>
               <div class="seg" id="segCom">
                 <span data-i18n="comLabel">Commentary</span>
@@ -286,6 +378,46 @@
               </div>
             </div>
           </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="modal" id="trophyModal" hidden>
+      <div class="modal-card trophy-modal-card" role="dialog" aria-modal="true" aria-labelledby="trophyModalTitle">
+        <div class="modal-head">
+          <h2 id="trophyModalTitle" data-i18n="hofModalTitle">🏆 HALL OF FAME</h2>
+          <div class="coin-pill shop-coins-pill"><span class="coin-ic" aria-hidden="true">★</span><b id="trCoins">0</b></div>
+          <div class="diamond-pill shop-dia-pill"><span class="dia-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><polygon points="7,3 17,3 22,9 12,21 2,9" fill="#00d4e6" stroke="#d8ffff" stroke-width="1.4" stroke-linejoin="round"/><polygon points="7,3 17,3 15,9 9,9" fill="#b8ffff"/><polygon points="2,9 9,9 12,21" fill="#00a6c2"/><polygon points="9,9 15,9 12,21" fill="#48f5e2"/><polygon points="15,9 22,9 12,21" fill="#0088ad"/></svg></span><b id="trDiamonds">0</b></div>
+          <button class="icon-btn close-btn" id="trophyClose" data-i18n-aria="modalCloseAria" aria-label="Close"><svg viewBox="0 0 16 16"><path d="M3 3l10 10M13 3L3 13" stroke="#fff" stroke-width="2.6" stroke-linecap="round" fill="none"/></svg></button>
+        </div>
+        <div class="tabs trophy-tabs" id="trophyTabs" role="tablist">
+          <button type="button" class="tab tab-trophies" data-ttab="cups" aria-selected="true" data-i18n="trTabCups">🏆 CHAMPIONSHIPS</button>
+          <button type="button" class="tab tab-vip" data-ttab="honours" aria-selected="false" data-i18n="trTabHonours">🎖️ HONOURS &amp; CAREER</button>
+        </div>
+        <div class="trophy-stats-strip" id="trophyStatsStrip"></div>
+        <div class="modal-body trophy-body" id="trophyBody"></div>
+      </div>
+    </div>
+
+    <div class="modal" id="vipBoxModal" hidden>
+      <div class="modal-card vip-box-card" id="vipBoxCard" role="dialog" aria-modal="true" aria-labelledby="vipBoxTitle">
+        <div class="vip-box-head">
+          <div class="vip-box-toprow">
+            <span class="vip-box-counter" id="vipBoxCounter">BOX 1 / 1</span>
+            <span class="vip-box-left" id="vipBoxLeft">0 left</span>
+          </div>
+          <h2 id="vipBoxTitle" data-i18n="vipBoxModalTitle">MYSTERY VIP BOX</h2>
+        </div>
+        <div class="vip-box-stage" id="vipBoxStage" role="button" tabindex="0" aria-label="Open Mystery VIP Box">
+          <canvas id="vipBoxCanvas" width="420" height="236"></canvas>
+          <div class="vip-tap-prompt" id="vipTapPrompt" data-i18n="vipTapToOpen">TAP TO OPEN</div>
+          <div class="vip-reveal-row" id="vipRevealRow" hidden></div>
+        </div>
+        <div class="vip-summary" id="vipSummary" hidden></div>
+        <div class="vip-box-acts" id="vipBoxActs">
+          <button type="button" class="cta vip-open-btn" id="btnVipOpen" data-i18n="vipBoxOpenBtn">OPEN BOX</button>
+          <button type="button" class="cta ad-btn vip-x2-btn" id="btnVipDouble" hidden><span class="ad-tag">AD</span><span id="vipDoubleTxt" data-i18n="vipBoxDoubleBtn">WATCH AD · 2x SHARDS</span></button>
+          <button type="button" class="cta secondary vip-done-btn" id="btnVipDone" hidden data-i18n="vipBoxContinue">CONTINUE</button>
         </div>
       </div>
     </div>
